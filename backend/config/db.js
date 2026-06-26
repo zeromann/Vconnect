@@ -1,0 +1,15 @@
+const mongoose = require("mongoose");
+require("dotenv").config();
+
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+
+    console.log("MongoDB Connected");
+  } catch (err) {
+    console.error("MongoDB Connection Error:", err.message);
+    console.log("⚠️  Running without database. Add valid MONGO_URI to .env to enable persistence.");
+  }
+};
+
+module.exports = connectDB;
